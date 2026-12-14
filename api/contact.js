@@ -1,9 +1,9 @@
 /**
- * POST /api/contact — sends the home page "Need help?" form via Resend.
+ * POST /api/contact — sends the support page contact form via Resend.
  *
  * Environment variables:
  *   RESEND_API_KEY  (required)  Resend API key.
- *   CONTACT_FROM    (required)  Verified sender, e.g. "Rekindled <support@rekindledapp.com>".
+ *   CONTACT_FROM    (required)  Verified sender, e.g. "Speel <support@rekindledapp.com>".
  *   CONTACT_TO      (optional)  Recipient(s), comma separated. Default: support@rekindledapp.com
  *
  * Request body (JSON or urlencoded): { name, email, message }  (also accepts Name / Email / Textarea)
@@ -106,7 +106,7 @@ module.exports = async function handler(req, res) {
     return send(res, 500, { ok: false, error: 'Email service is not configured' });
   }
 
-  const subject = `Rekindled support request${name ? ` from ${name}` : ''}`.slice(0, 200);
+  const subject = `Speel support request${name ? ` from ${name}` : ''}`.slice(0, 200);
   const text = [
     `Name: ${name || '-'}`,
     `Email: ${email || '-'}`,

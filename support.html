@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support — Speel</title>
+<meta name="description" content="Help with your Speel account, Speel+ subscription and games.">
+<meta property="og:title" content="Support — Speel">
+<meta property="og:description" content="Help with your Speel account, Speel+ subscription and games.">
+<meta property="og:url" content="https://rekindledapp.com/support">
+<meta name="theme-color" content="#FBF6F2">
+<meta name="apple-itunes-app" content="app-id=6753715604">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/speel.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav">
+    <a class="logo" href="/"><span class="logo-mark"><svg viewBox="0 0 256 256"><path d="M240 102c0 70-103.79 126.66-108.21 129a8 8 0 0 1-7.58 0C119.79 228.66 16 172 16 102a62.07 62.07 0 0 1 62-62c20.65 0 38.73 8.88 50 23.89C139.27 48.88 157.35 40 178 40a62.07 62.07 0 0 1 62 62Z"/></svg></span>Speel</a>
+    <div class="nav-links">
+      <a class="hide-sm" href="/#games">Games</a>
+      <a class="hide-sm" href="/#plus">Speel+</a>
+      <a href="/support">Support</a>
+    </div>
+  </nav>
+</div>
+<main class="wrap doc">
+  <div class="eyebrow">Support</div>
+  <h1>How can we help?</h1>
+  <p class="meta">Write to <a href="mailto:support@rekindledapp.com">support@rekindledapp.com</a> or use the form below. We usually answer within two days.</p>
+
+  <h2>Common questions</h2>
+  <details><summary>What happened to Rekindled?</summary><p>Rekindled became Speel — a set of card games for couples and friends. If you had Rekindled installed, the App Store updates it to Speel. Rekindled accounts and their data were deleted when the old service closed, so please create a new account in Speel.</p></details>
+  <details><summary>How do I delete my account?</summary><p>Open Speel → Us → Settings → Delete account. Your account, names and Warmth are deleted permanently. You can also ask us by email and we'll delete it for you.</p></details>
+  <details><summary>How do I cancel Speel+?</summary><p>Subscriptions are handled by Apple. On your iPhone open Settings → your name → Subscriptions → Speel, or tap Manage subscription in Speel's Settings. Deleting the app or your account does not cancel the subscription.</p></details>
+  <details><summary>I bought Speel+ but it's locked</summary><p>Sign in with the same Speel account you used when you subscribed, then tap Settings → Restore purchases.</p></details>
+  <details><summary>Do you save our answers?</summary><p>No. Answers, scores and results are never stored anywhere. Online rooms exist only while you play. See the <a href="/privacy-policy">Privacy Policy</a>.</p></details>
+  <details><summary>I didn't get the sign-in code</summary><p>Check your spam folder and wait a minute before asking for a new code. Codes expire after one hour.</p></details>
+
+  <h2>Contact us</h2>
+  <form class="contact" id="contact">
+    <input name="name" placeholder="Your name" maxlength="200" required>
+    <input name="email" type="email" placeholder="Your email" maxlength="254" required>
+    <textarea name="message" placeholder="How can we help?" maxlength="5000" required></textarea>
+    <button class="btn btn-dark" type="submit">Send message</button>
+    <div class="form-msg" id="form-msg" role="status"></div>
+  </form>
+</main>
+<script>
+document.getElementById('contact').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target, msg = document.getElementById('form-msg'), btn = f.querySelector('button');
+  btn.disabled = true; msg.textContent = 'Sending…';
+  try {
+    const r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.fromEntries(new FormData(f))) });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok && j.ok) { f.reset(); msg.textContent = 'Thanks! We\u2019ll get back to you soon.'; }
+    else msg.textContent = 'Could not send the message. Please email support@rekindledapp.com.';
+  } catch { msg.textContent = 'Could not send the message. Please email support@rekindledapp.com.'; }
+  btn.disabled = false;
+});
+</script>
+<footer>
+  <div class="wrap">
+    <span>© 2026 UZSPOWER LLC · Speel</span>
+    <span><a href="/support">Support</a><a href="/privacy-policy">Privacy</a><a href="/terms-of-service">Terms</a></span>
+  </div>
+</footer>
+</body>
+</html>

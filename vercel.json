@@ -20,22 +20,42 @@
     },
     {
       "source": "/page84896256",
-      "destination": "/verified",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/page115728486",
-      "destination": "/assessments/relationship-check",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/page119456546",
-      "destination": "/assessments/anxious-attachment-check",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/main-page",
       "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/verified",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/assessments/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms-of-service",
       "permanent": true
     }
   ]
